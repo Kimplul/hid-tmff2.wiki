@@ -1,5 +1,30 @@
 Welcome to the hid-tmff2 wiki!
 
+# Structure of the Thrustmaster device 'stack'
+
++ `hid-tmff`
+
+Driver for older Thrustmaster wheels, has existed in the Kernel for a long time and I have nothing to with it.
+
++ `hid-thrustmaster`
+
+Driver for initializing newer Thrustmaster wheels, initially added in version 5.13. Essentially `hid-tminit`, with some modifications to better fit into the kernel.
+
++ `hid-tminit`
+
+Driver for initializing newer Thrustmaster wheels, currently maintained over at https://github.com/scarburato/hid-tminit. All newer Thrustmaster wheels initially identify themselves as `Thrustmaster FFB Wheel`, and it is up to the `hid-tminit` driver to boot the wheel into its correct designation, after which the corresponding driver can take over. No FFB takes place while this driver is active.
+
++ `hid-tmt300rs`
+
+'Actual' driver for T300RS wheels, responsible for handling FFB. At the moment only tested with the typical T300RS wheel and base, but support for running the wheel in `PS4` and 'Advanced mode' with F1 attachments are more or less done, see branches `ps4` and `adv` respectively.
+
++ `hid-tmff2`
+
+Name of this projects, initially I intended to write `hid-tmff` but for newer wheels, but so far only the T300 RS falls under this umbrella. Not a driver in itself, that is.
+
+I don't know exactly which wheels are 'newer' and which are 'older', but at least T150/T300/T500 are in the 'newer' category.
+
+Note that the T150 already has a driver (https://github.com/scarburato/t150_driver) and the T500 is under development (https://github.com/cazzoo/hid-tmff2). Contact these projects if you'd like to help with these wheels. 
 # How to capture what effects a game sends to the driver
 
 Use `ffbwrap` from `ffbtools`: https://github.com/berarma/ffbtools
@@ -38,4 +63,3 @@ Note that every time you unplug and replug your wheel, its `Device` field will p
 
 Should probably not be too often that you need this info, but essentially use `wireshark` like in the previous example, but spin up a Windows virtual machine and install the Thrustmaster drivers on to it, and pass the device to the virtual machine. I prefer to use `qemu` with `virt-manager` as a frontend. With the wheel working under Windows, install `fedit.exe` (https://gimx.fr/download/b882e209a0ac023d03abbf560dfc3f25fe6367ca/fedit.zip) and methodically go through all effects the device supports and compare the USB packets the driver sends out. You should be able to build up a table of what each value in the USB packet means, see `force-effects.txt` for an example of what I found out about the T300.
 
-Note that the T150 already has a driver (https://github.com/scarburato/t150_driver) and the T500 is under development (https://github.com/cazzoo/hid-tmff2). Contact these projects if you'd like to help with these wheels. 
