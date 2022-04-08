@@ -14,17 +14,18 @@ Driver for initializing newer Thrustmaster wheels, initially added in version 5.
 
 Driver for initializing newer Thrustmaster wheels, currently maintained over at https://github.com/scarburato/hid-tminit. All newer Thrustmaster wheels initially identify themselves as `Thrustmaster FFB Wheel`, and it is up to the `hid-tminit` driver to boot the wheel into its correct designation, after which the corresponding driver can take over. No FFB takes place while this driver is active.
 
-+ `hid-tmt300rs`
++ `hid-tmff-new`
 
-'Actual' driver for T300RS wheels, responsible for handling FFB. At the moment only tested with the typical T300RS wheel and base, but support for running the wheel in `PS4` and 'Advanced mode' with F1 attachments are more or less done, see branches `ps4` and `adv` respectively.
+'Actual' driver module for T300RS and T248 wheels, responsible for handling FFB. At the moment only supports T300 RS and T248. Note that the T300 RS has a number of different modes, of which PS3, PS4, and PS3 F1 (advanced) mode are known to work (at least on some systems, please open up any issues you encounter.)
 
 + `hid-tmff2`
 
-Name of this projects, initially I intended to write `hid-tmff` but for newer wheels, but so far only the T300 RS falls under this umbrella. Not a driver in itself, that is.
+Name of this projects, initially I intended to write `hid-tmff` but for newer wheels, hence the name. Because of some slight weirdness in the Kernel build configuration, I couldn't use `hid-tmff2` as the module name, so I chose `hid-tmff-new`.
 
-I don't know exactly which wheels are 'newer' and which are 'older', but at least T150/T300/T500 are in the 'newer' category.
+I don't know exactly which wheels are 'newer' and which are 'older', but at least T150/T248/T300/T500 are in the 'newer' category.
 
-Note that the T150 already has a driver (https://github.com/scarburato/t150_driver) and the T500 is under development (https://github.com/cazzoo/hid-tmff2). Contact these projects if you'd like to help with these wheels. 
+Note that the T150 already has a driver (https://github.com/scarburato/t150_driver) and the T500 is under development (https://github.com/cazzoo/hid-tmff2). Contact these projects if you'd like to help with these wheels.
+
 # How to capture what effects a game sends to the driver
 
 Use `ffbwrap` from `ffbtools`: https://github.com/berarma/ffbtools
