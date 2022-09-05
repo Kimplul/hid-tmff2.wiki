@@ -23,12 +23,12 @@ Welcome to the hid-tmff2 wiki!
 
 4. Run the driver installer with protontricks.
    ```
-   protontricks -c wine ./DRIVER_INSTALL_EXE APPID
+   protontricks -c 'wine ./DRIVER_INSTALL_EXE' APPID
    ```
 
    Dirt 4 for example:
    ```
-   protontricks -c wine ./2022_TTRS_1.exe 421020
+   protontricks -c 'wine ./2022_TTRS_1.exe' 421020
    ```
 
 # Installing the Windows drivers manually
