@@ -96,7 +96,7 @@ Here's what I typically do when starting capturing:
 + Select `usbmon0` from the view that opens up by default.
 + The screen will quickly fill up with noise from other devices connected to the computer, so you will have to filter out the noise.
   + Run `lsusb` in a terminal. Look for the T300 in the list, you should see something like `Bus 001 Device 006: ID 044f:b66e ThrustMaster, Inc. Thrustmaster T300RS Racing wheel`
-  + From the previous command, the `Bus` and `Device` fields can be used to filter out only packets from/to the device. To see all packets coming from the wheel, add in a filter `usb.src ~ "1\.6\..*"`, where `1` is in this case from the `Bus` field and `6` from the `Device` field. To see all packets coming from the device, use `usb.dst`.
+  + From the previous command, the `Bus` and `Device` fields can be used to filter out only packets from/to the device. To see all packets coming from the wheel, add in a filter `usb.src ~ "1\.6\..*"`, where `1` is in this case from the `Bus` field and `6` from the `Device` field. To see all packets going to the device, use `usb.dst`.
   + This data is probably also filled with a lot of cruft. Data to/from endpoint `2` is button state info, which is probably unnecessary. To see FFB data being sent to the device, use endpoint 1, i.e. `usb.dst == "1.6.1"`. `~` is a Perl-compliant regex operator, whereas `==` just matches the string directly. To see both data coming from the device and going to it, use `usb.dst == "..." || usb.src == "..."`.
   + There is also endpoint `0`, `usb.src == "1.6.0"` but it doesn't seem to be used for much.
 + Use the three buttons in the top left of the screen to start, stop and restart captures.
